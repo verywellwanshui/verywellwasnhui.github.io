@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>临时文件下载</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background-color: #f7f8fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+        .status-row {
+            font-size: 16px;
+            color: #333;
+            margin: 8px 0;
+        }
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .file-item:last-child {
+            border-bottom: none;
+        }
+        .file-name {
+            font-size: 15px;
+            color: #333;
+            word-break: break-all;
+            margin-right: 10px;
+        }
+        .download-btn {
+            background-color: #0066FF;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .empty-tip {
+            text-align: center;
+            color: #999;
+            padding: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 网盘状态卡片 -->
+        <div class="card">
+            <div class="status-row">网盘状态：有效</div>
+            <div class="status-row">已下载次数：0 / 10</div>
+            <div class="status-row">剩余有效期：24小时内</div>
+        </div>
+
+        <!-- 文件列表 -->
+        <div class="card">
+            <div class="file-item">
+                <span class="file-name">示例文件1.pdf</span>
+                <button class="download-btn" onclick="downloadFile('file1.pdf')">下载</button>
+            </div>
+            <div class="file-item">
+                <span class="file-name">示例文件2.jpg</span>
+                <button class="download-btn" onclick="downloadFile('file2.jpg')">下载</button>
+            </div>
+            <div class="file-item">
+                <span class="file-name">示例文件3.mp4</span>
+                <button class="download-btn" onclick="downloadFile('file3.mp4')">下载</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 核心下载逻辑：直接触发浏览器下载，不预览
+        function downloadFile(filename) {
+            // 这里的URL你后续可以替换成小程序里生成的真实文件下载链接
+            const url = `https://example.com/files/${filename}`;
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename; // 强制浏览器下载
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+    </script>
+</body>
+</html>
